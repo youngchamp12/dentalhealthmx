@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dental Health MX – Dentista en Satélite</title>
+<link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #F47B20;
+    --orange-dark: #D9620A;
+    --orange-darker: #B84F05;
+    --orange-light: #FDE8D4;
+    --orange-lightest: #FEF4EC;
+    --navy: #1B2A6B;
+    --navy-dark: #111C4E;
+    --navy-darker: #0A1130;
+    --navy-light: #E8ECFA;
+    --gray-bg: #F8F8FA;
+    --gray-card: #FEF4EC;
+    --white: #FFFFFF;
+    --text-dark: #111827;
+    --text-body: #1B2A6B;
+    --text-muted: #6B7280;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV — transparent floating */
+  nav {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 100;
+    background: transparent;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw; height: 76px;
+  }
+  nav.scrolled {
+    position: fixed;
+    background: rgba(11,17,48,0.82);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .nav-logo {
+    font-size: 20px; font-weight: 800;
+    color: white; letter-spacing: -0.5px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-logo span { color: var(--orange); }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 15px; color: rgba(255,255,255,0.8); text-decoration: none;
+    font-weight: 500; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: white; }
+
+  .nav-cta { display: flex; gap: 12px; align-items: center; }
+
+  .btn-primary {
+    background: var(--orange); color: #fff;
+    border: none; border-radius: 50px; padding: 12px 26px;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: -0.2px;
+  }
+  .btn-primary:hover { background: var(--orange-dark); transform: translateY(-1px); }
+  .btn-primary .arr {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(255,255,255,0.22);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+  }
+
+  .btn-nav-call {
+    background: rgba(255,255,255,0.12); color: white;
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 50px; padding: 11px 22px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    text-decoration: none; display: inline-block;
+    backdrop-filter: blur(8px);
+    transition: background 0.2s;
+  }
+  .btn-nav-call:hover { background: rgba(255,255,255,0.22); }
+
+  .btn-outline {
+    background: rgba(255,255,255,0.1); color: white;
+    border: 1.5px solid rgba(255,255,255,0.25); border-radius: 50px; padding: 11px 24px;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    text-decoration: none; display: inline-block;
+    transition: background 0.2s;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.18); }
+
+  /* HERO — full bleed immersive */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg-img {
+    position: absolute; inset: 0; z-index: 0;
+    width: 100%; height: 100%; object-fit: cover;
+    object-position: center top;
+  }
+
+  /* layered overlays like RIVR */
+  .hero-overlay-bot {
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(to bottom,
+      rgba(11,17,48,0.18) 0%,
+      rgba(11,17,48,0.08) 35%,
+      rgba(11,17,48,0.55) 80%,
+      rgba(11,17,48,0.75) 100%);
+  }
+
+  .hero-content {
+    position: relative; z-index: 3;
+    text-align: center; padding: 0 5vw;
+    max-width: 820px;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(24px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  .hero-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.15); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 50px; padding: 9px 18px;
+    font-size: 14px; font-weight: 600; color: white;
+    margin-bottom: 32px;
+    letter-spacing: 0.3px;
+  }
+  .hero-pill-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--orange); display: inline-block;
+    box-shadow: 0 0 0 3px rgba(244,123,32,0.35);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 3px rgba(244,123,32,0.35); }
+    50%      { box-shadow: 0 0 0 6px rgba(244,123,32,0.15); }
+  }
+
+  .hero-title {
+    font-size: clamp(48px, 7vw, 88px);
+    font-weight: 800; line-height: 1.02;
+    letter-spacing: -3px; color: white;
+    margin-bottom: 22px;
+    text-shadow: 0 2px 40px rgba(0,0,0,0.3);
+  }
+  .hero-title .accent { color: var(--orange); }
+
+  .hero-sub {
+    font-size: 18px; color: rgba(255,255,255,0.75);
+    line-height: 1.65; margin-bottom: 44px;
+    max-width: 520px; margin-left: auto; margin-right: auto;
+  }
+
+  .hero-cta-row {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    align-items: center; justify-content: center;
+  }
+
+  /* corner badges like RIVR */
+  .hero-badge-bl {
+    position: absolute; bottom: 32px; left: 36px; z-index: 4;
+    background: rgba(255,255,255,0.13); backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px; padding: 18px 22px;
+    color: white; min-width: 160px;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+  .hero-badge-bl strong { display: block; font-size: 32px; font-weight: 800; letter-spacing: -1.5px; line-height: 1; margin-bottom: 4px; }
+  .hero-badge-bl span { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.6; display: block; margin-bottom: 14px; }
+  .hero-badge-bl a {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50px; padding: 8px 14px;
+    font-size: 13px; font-weight: 600; color: white; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .hero-badge-bl a:hover { background: rgba(255,255,255,0.25); }
+  .hero-badge-bl .arr2 {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 10px;
+  }
+
+  .hero-badge-br {
+    position: absolute; bottom: 32px; right: 36px; z-index: 4;
+    background: rgba(255,255,255,0.13); backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px; padding: 18px 22px;
+    color: white; display: flex; align-items: center; gap: 14px;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+  .hero-badge-br .icon-wrap {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .hero-badge-br .label { font-size: 15px; font-weight: 700; color: white; }
+  .hero-badge-br .sublabel { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 2px; display: flex; align-items: center; gap: 4px; }
+  .hero-badge-br .sublabel span { color: var(--orange); font-weight: 700; }
+
+  /* STATS */
+  .stats {
+    background: var(--white); padding: 60px 8vw;
+    display: flex; gap: 0; justify-content: space-around;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-size: 40px; font-weight: 800; color: var(--orange-dark);
+    letter-spacing: -2px; display: block;
+  }
+  .stat-label {
+    font-size: 14px; color: var(--text-muted); font-weight: 500;
+    margin-top: 4px; display: block;
+  }
+  .stat-divider {
+    width: 1px; background: rgba(0,0,0,0.08); align-self: stretch; margin: 8px 0;
+  }
+
+  /* SECTION SHARED */
+  section { padding: 100px 8vw; }
+  .section-tag {
+    font-size: 12px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--orange-dark);
+    margin-bottom: 16px; display: block;
+  }
+  .section-title {
+    font-size: clamp(32px, 4vw, 50px); font-weight: 800;
+    letter-spacing: -1.5px; line-height: 1.1; color: var(--text-dark);
+    margin-bottom: 20px;
+  }
+  .section-sub {
+    font-size: 17px; color: var(--text-muted); line-height: 1.7;
+    max-width: 500px; margin-bottom: 56px;
+  }
+
+  /* SERVICES */
+  .services { background: var(--gray-bg); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  .service-card {
+    background: var(--white); border-radius: 24px;
+    overflow: hidden; border: 1px solid rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(244,123,32,0.14); }
+  .service-img-wrap {
+    width: 100%; height: 220px; overflow: hidden;
+    background: #FEF4EC; position: relative;
+  }
+  .service-card-img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.4s;
+  }
+  .service-card:hover .service-card-img { transform: scale(1.05); }
+
+  .service-dental-icon {
+    width: 100%; height: 220px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 72px;
+  }
+
+  .service-body { padding: 28px 28px 32px; }
+  .service-name {
+    font-size: 20px; font-weight: 800; letter-spacing: -0.5px;
+    color: var(--text-dark); margin-bottom: 8px;
+  }
+  .service-desc {
+    font-size: 15px; color: var(--text-muted); line-height: 1.6; margin-bottom: 20px;
+  }
+  .service-price {
+    font-size: 22px; font-weight: 800; color: var(--orange-dark);
+    letter-spacing: -0.5px; margin-bottom: 20px; display: block;
+  }
+  .service-price span { font-size: 14px; font-weight: 500; color: var(--text-muted); }
+
+  /* WHY */
+  .why { background: var(--white); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .why-img-mosaic {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; border-radius: 24px; overflow: hidden;
+  }
+  .why-img-block {
+    border-radius: 16px; overflow: hidden; background: var(--orange-light);
+    min-height: 180px; display: flex; align-items: center; justify-content: center;
+    font-size: 44px;
+  }
+  .why-img-block.tall { grid-row: span 2; min-height: 380px; }
+
+  .why-items { display: flex; flex-direction: column; gap: 32px; margin-top: 32px; }
+  .why-item { display: flex; gap: 20px; align-items: flex-start; }
+  .why-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: var(--gray-card); display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0; border: 1px solid rgba(244,123,32,0.18);
+  }
+  .why-text h4 { font-size: 17px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+  .why-text p { font-size: 15px; color: var(--text-muted); line-height: 1.6; }
+
+  /* REVIEWS */
+  .reviews { background: var(--navy-dark); color: white; }
+  .reviews .section-title { color: white; }
+  .reviews .section-sub { color: rgba(255,255,255,0.6); }
+  .reviews .section-tag { color: var(--orange-light); }
+
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .review-card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; padding: 28px;
+    transition: background 0.2s;
+  }
+  .review-card:hover { background: rgba(255,255,255,0.1); }
+  .review-stars { color: #FFD166; font-size: 16px; margin-bottom: 16px; letter-spacing: 2px; }
+  .review-text { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.8); margin-bottom: 20px; }
+  .review-author { display: flex; align-items: center; gap: 12px; }
+  .review-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--orange); display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 15px; color: white;
+  }
+  .review-name { font-weight: 700; font-size: 14px; }
+  .review-date { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 2px; }
+
+  /* CONTACT FORM */
+  .contact-section {
+    background: var(--gray-bg); padding: 100px 8vw;
+  }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+
+  .contact-info { padding-top: 16px; }
+  .contact-detail {
+    display: flex; align-items: flex-start; gap: 16px;
+    margin-bottom: 28px;
+  }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--orange-dark); display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .contact-detail h4 { font-size: 14px; color: var(--text-muted); font-weight: 600; }
+  .contact-detail p { font-size: 16px; font-weight: 600; color: var(--text-dark); margin-top: 2px; }
+  .contact-detail a { color: var(--orange); text-decoration: none; }
+
+  .schedule-grid {
+    background: var(--white); border-radius: 16px; border: 1px solid rgba(0,0,0,0.07);
+    padding: 24px; margin-top: 32px;
+  }
+  .schedule-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.05); font-size: 14px;
+  }
+  .schedule-row:last-child { border-bottom: none; }
+  .schedule-row .day { font-weight: 600; color: var(--text-dark); }
+  .schedule-row .hours { color: var(--text-muted); }
+  .schedule-row .closed { color: #E24B4A; font-weight: 600; }
+  .schedule-row .open { color: var(--navy); font-weight: 600; }
+
+  /* FORM */
+  .contact-form {
+    background: var(--white); border-radius: 24px;
+    border: 1px solid rgba(0,0,0,0.07);
+    padding: 40px;
+  }
+  .form-title { font-size: 24px; font-weight: 800; color: var(--text-dark); margin-bottom: 8px; letter-spacing: -0.5px; }
+  .form-sub { font-size: 15px; color: var(--text-muted); margin-bottom: 32px; }
+
+  .form-group { margin-bottom: 20px; }
+  .form-label {
+    display: block; font-size: 13px; font-weight: 700; color: var(--text-body);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;
+  }
+  .form-input {
+    width: 100%; padding: 14px 18px;
+    border: 1.5px solid rgba(0,0,0,0.12); border-radius: 12px;
+    font-size: 15px; color: var(--text-dark);
+    background: var(--gray-bg);
+    outline: none; transition: border-color 0.2s, background 0.2s;
+    font-family: inherit;
+  }
+  .form-input:focus { border-color: var(--orange-dark); background: white; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  select.form-input { cursor: pointer; }
+  textarea.form-input { resize: vertical; min-height: 100px; }
+
+  .btn-submit {
+    width: 100%; background: var(--orange-dark); color: white;
+    border: none; border-radius: 14px; padding: 16px;
+    font-size: 16px; font-weight: 700; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    font-family: inherit; letter-spacing: -0.2px;
+    margin-top: 8px;
+  }
+  .btn-submit:hover { background: var(--orange-darker); transform: translateY(-1px); }
+  .btn-submit:active { transform: translateY(0); }
+
+  .form-note { text-align: center; font-size: 13px; color: var(--text-muted); margin-top: 14px; }
+  .form-success {
+    display: none; text-align: center; padding: 20px;
+    background: var(--gray-card); border-radius: 12px;
+    color: var(--orange-dark); font-weight: 700; font-size: 16px;
+  }
+
+  /* MAP */
+  .map-section { background: var(--white); padding: 0; }
+  .map-embed {
+    width: 100%; height: 380px; border: none; display: block;
+    filter: grayscale(20%);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy-darker); color: rgba(255,255,255,0.7);
+    padding: 60px 8vw 40px;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px; padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-brand .logo-text {
+    font-size: 22px; font-weight: 800; color: white;
+    letter-spacing: -0.5px; margin-bottom: 12px; display: block;
+  }
+  .footer-brand .logo-text span { color: var(--orange); }
+  .footer-brand p { font-size: 14px; line-height: 1.7; max-width: 280px; }
+
+  .footer-col h5 {
+    font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: rgba(255,255,255,0.4);
+    margin-bottom: 16px;
+  }
+  .footer-col a {
+    display: block; font-size: 14px; color: rgba(255,255,255,0.65);
+    text-decoration: none; margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--orange); }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 24px; font-size: 13px; color: rgba(255,255,255,0.35);
+  }
+  .footer-social { display: flex; gap: 12px; }
+  .social-link {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.5); text-decoration: none;
+    font-size: 16px; transition: border-color 0.2s, color 0.2s;
+  }
+  .social-link:hover { border-color: var(--orange); color: var(--orange); }
+
+  /* WHATSAPP CHATBOT */
+  .wa-bubble {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+  }
+  .wa-tooltip {
+    background: white; border-radius: 16px; padding: 14px 18px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.14);
+    font-size: 14px; color: var(--text-dark); font-weight: 500;
+    max-width: 230px; line-height: 1.5;
+    animation: floatIn 0.4s ease;
+    display: none;
+  }
+  .wa-tooltip.visible { display: block; }
+  .wa-tooltip strong { color: var(--orange); }
+  .wa-close-tip {
+    float: right; cursor: pointer; color: var(--text-muted);
+    font-size: 18px; line-height: 1; margin-left: 8px;
+  }
+
+  .wa-btn {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: #25D366; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 24px rgba(37,211,102,0.4);
+    cursor: pointer; border: none; outline: none;
+    animation: waPulse 2.5s infinite;
+    text-decoration: none;
+  }
+  .wa-btn svg { width: 32px; height: 32px; }
+
+  @keyframes waPulse {
+    0%, 100% { box-shadow: 0 4px 24px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 4px 40px rgba(37,211,102,0.65); }
+  }
+  @keyframes floatIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* DENTAL ICON COLORS */
+  .bg-mint1 { background: var(--orange-lightest); }
+  .bg-mint2 { background: var(--orange-light); }
+  .bg-mint3 { background: var(--navy-light); }
+  .bg-mint4 { background: var(--orange-lightest); }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-left::after { display: none; }
+    .hero-right { min-height: 50vw; }
+    .services-grid, .why-grid, .contact-grid, .reviews-grid, .footer-top {
+      grid-template-columns: 1fr;
+    }
+    .form-row { grid-template-columns: 1fr; }
+    .stats { flex-wrap: wrap; gap: 24px; }
+    nav .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-logo">
+    🦷 <span>Dental</span>Health MX
+  </div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#reviews">Reseñas</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="tel:5578938856" class="btn-nav-call">📞 55 7893 8856</a>
+    <a href="#contacto" class="btn-primary"><span class="arr">↗</span> Agendar Cita</a>
+  </div>
+</nav>
+
+<!-- HERO — full bleed immersive -->
+<section class="hero">
+  <!-- Full-bleed dental background image -->
+  <img class="hero-bg-img"
+    src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1600&q=85&auto=format&fit=crop&crop=top"
+    alt="Clínica dental profesional Dental Health MX">
+
+  <!-- Gradient overlays -->
+  <div class="hero-overlay-bot"></div>
+
+  <!-- Centered content -->
+  <div class="hero-content">
+    <div class="hero-pill">
+      <span class="hero-pill-dot"></span>
+      Dentista sin dolor · Satélite
+    </div>
+
+    <h1 class="hero-title">
+      Tu sonrisa,<br>nuestra <span class="accent">pasión.</span>
+    </h1>
+
+    <p class="hero-sub">
+      Tratamientos dentales de calidad con calidez humana.<br>
+      Atención el mismo día · Dra. Tania Sandoval
+    </p>
+
+    <div class="hero-cta-row">
+      <a href="#contacto" class="btn-primary">
+        <span class="arr">↗</span> Agendar Cita
+      </a>
+      <a href="#servicios" class="btn-outline">Ver Servicios</a>
+    </div>
+  </div>
+
+  <!-- Bottom-left badge: rating — like RIVR's 5.2K -->
+  <div class="hero-badge-bl">
+    <strong>4.9</strong>
+    <span>Calificación Google</span>
+    <a href="https://wa.me/525578938856" target="_blank">
+      <span class="arr2">↗</span> Escribir ahora
+    </a>
+  </div>
+
+  <!-- Bottom-right badge: documentation/info — like RIVR -->
+  <div class="hero-badge-br">
+    <div class="icon-wrap">📍</div>
+    <div>
+      <div class="label">Zona Satélite</div>
+      <div class="sublabel">Tlalnepantla &nbsp;<span>· Abierto</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item">
+    <span class="stat-num">59+</span>
+    <span class="stat-label">Reseñas verificadas</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <span class="stat-num">4.9</span>
+    <span class="stat-label">Calificación promedio</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <span class="stat-num">0</span>
+    <span class="stat-label">Tratamientos sin dolor</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <span class="stat-num">∞</span>
+    <span class="stat-label">Sonrisas transformadas</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="servicios">
+  <span class="section-tag">Nuestros Servicios</span>
+  <h2 class="section-title">Tratamientos que<br>transforman sonrisas</h2>
+  <p class="section-sub">Cada tratamiento está diseñado con la más alta calidad y tecnología, brindando la comodidad que mereces.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-img-wrap">
+        <img class="service-card-img" src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=500&q=80&auto=format&fit=crop" alt="Limpieza dental profesional">
+      </div>
+      <div class="service-body">
+        <div class="service-name">Limpieza Dental</div>
+        <div class="service-desc">Eliminamos sarro y placa bacteriana con equipos ultrasónicos de última generación.</div>
+        <span class="service-price">Consultar <span>precio</span></span>
+        <a href="#contacto" class="btn-primary" style="width:100%; text-align:center; padding:13px;">Agendar cita</a>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-img-wrap">
+        <img class="service-card-img" src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=500&q=80&auto=format&fit=crop" alt="Blanqueamiento dental">
+      </div>
+      <div class="service-body">
+        <div class="service-name">Blanqueamiento</div>
+        <div class="service-desc">Recupera el blanco natural de tus dientes con blanqueamiento profesional sin sensibilidad.</div>
+        <span class="service-price">Consultar <span>precio</span></span>
+        <a href="#contacto" class="btn-primary" style="width:100%; text-align:center; padding:13px;">Agendar cita</a>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-img-wrap">
+        <img class="service-card-img" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=500&q=80&auto=format&fit=crop" alt="Carillas dentales">
+      </div>
+      <div class="service-body">
+        <div class="service-name">Carillas</div>
+        <div class="service-desc">Carillas de porcelana que transforman la forma, color y alineación de tu sonrisa.</div>
+        <span class="service-price">Consultar <span>precio</span></span>
+        <a href="#contacto" class="btn-primary" style="width:100%; text-align:center; padding:13px;">Agendar cita</a>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-img-wrap">
+        <img class="service-card-img" src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=500&q=80&auto=format&fit=crop" alt="Curaciones dentales">
+      </div>
+      <div class="service-body">
+        <div class="service-name">Curaciones</div>
+        <div class="service-desc">Tratamiento de caries con materiales estéticos de alta resistencia, sin amalgama.</div>
+        <span class="service-price">Consultar <span>precio</span></span>
+        <a href="#contacto" class="btn-primary" style="width:100%; text-align:center; padding:13px;">Agendar cita</a>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-img-wrap">
+        <img class="service-card-img" src="https://images.unsplash.com/photo-1588776814546-1ffbb9e9f5c6?w=500&q=80&auto=format&fit=crop" alt="Implantes dentales">
+      </div>
+      <div class="service-body">
+        <div class="service-name">Implantes</div>
+        <div class="service-desc">Reemplaza dientes perdidos con implantes de titanio de larga duración y estética natural.</div>
+        <span class="service-price">Consultar <span>precio</span></span>
+        <a href="#contacto" class="btn-primary" style="width:100%; text-align:center; padding:13px;">Agendar cita</a>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-img-wrap">
+        <img class="service-card-img" src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?w=500&q=80&auto=format&fit=crop" alt="Ortodoncia">
+      </div>
+      <div class="service-body">
+        <div class="service-name">Ortodoncia</div>
+        <div class="service-desc">Brackets estéticos y alineadores invisibles para una sonrisa perfectamente alineada.</div>
+        <span class="service-price">Consultar <span>precio</span></span>
+        <a href="#contacto" class="btn-primary" style="width:100%; text-align:center; padding:13px;">Agendar cita</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="nosotros">
+  <div class="why-grid">
+    <div class="why-img-mosaic">
+      <div class="why-img-block tall" style="background:#0A1130; padding:0; overflow:hidden;">
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&q=80&auto=format&fit=crop" alt="Doctora dental" style="width:100%; height:100%; object-fit:cover; display:block; min-height:380px;">
+      </div>
+      <div class="why-img-block" style="padding:0; overflow:hidden; background:#E8ECFA;">
+        <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=350&q=80&auto=format&fit=crop" alt="Consulta dental" style="width:100%; height:180px; object-fit:cover; display:block;">
+      </div>
+      <div class="why-img-block" style="padding:0; overflow:hidden; background:#FDE8D4;">
+        <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=350&q=80&auto=format&fit=crop" alt="Equipos dentales" style="width:100%; height:180px; object-fit:cover; display:block;">
+      </div>
+    </div>
+
+    <div>
+      <span class="section-tag">¿Por qué elegirnos?</span>
+      <h2 class="section-title">Cuidado dental<br>con corazón</h2>
+      <p class="section-sub">La Dra. Tania Sandoval y su equipo brindan atención personalizada donde tu bienestar es la prioridad.</p>
+
+      <div class="why-items">
+        <div class="why-item">
+          <div class="why-icon">😌</div>
+          <div class="why-text">
+            <h4>Dentista sin dolor</h4>
+            <p>Técnicas modernas de anestesia para que cada procedimiento sea cómodo y sin estrés.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">🎯</div>
+          <div class="why-text">
+            <h4>Diagnóstico preciso</h4>
+            <p>Rayos X digitales y tecnología de punta para detectar problemas antes de que avancen.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">❤️</div>
+          <div class="why-text">
+            <h4>Trato humano y cálido</h4>
+            <p>Cada paciente recibe atención personalizada, con empatía y mucho cuidado en cada detalle.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">📍</div>
+          <div class="why-text">
+            <h4>Zona norte conveniente</h4>
+            <p>Ubicados en Satélite, Tlalnepantla. Fácil acceso para toda la zona norte del Estado de México.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <span class="section-tag">Reseñas</span>
+  <h2 class="section-title">Lo que dicen<br>nuestros pacientes</h2>
+  <p class="section-sub">Más de 59 reseñas verificadas en Google con calificación de 4.9 estrellas.</p>
+
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Acabo de conocer a la Doc. Tania Sandoval ya que llegué por un dolor. Le doy gracias por haber llegado con ella, no sentí nada de dolor con la anestesia. ¡Le tenía mucho miedo al dentista!"</p>
+      <div class="review-author">
+        <div class="review-avatar">DB</div>
+        <div>
+          <div class="review-name">Dam Bubu</div>
+          <div class="review-date">Hace 1 mes · Local Guide</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Atención increíble por parte de la doctora Tania y su asistente Fer, muy cuidadosas y preocupadas en no lastimarte. 100% recomendado si buscas una opción cerca de la zona norte."</p>
+      <div class="review-author">
+        <div class="review-avatar">JR</div>
+        <div>
+          <div class="review-name">Jessica Ruiz Velasco</div>
+          <div class="review-date">Hace 3 meses</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Fui por sensibilidad en una encía. La Dra. Tania me detectó una caries interdental, me tomó rayos x y me hizo la curación. No he tenido dolor, solo un poco de molestia los primeros días."</p>
+      <div class="review-author">
+        <div class="review-avatar">SS</div>
+        <div>
+          <div class="review-name">Semilloso Segundo</div>
+          <div class="review-date">Hace 4 meses</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:48px;">
+    <a href="https://g.co/kgs/dental-health-mx" target="_blank" class="btn-outline" style="color:white; border-color:rgba(255,255,255,0.3);">Ver todas las reseñas en Google ↗</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contacto">
+  <span class="section-tag">Contáctanos</span>
+  <h2 class="section-title">Agenda tu cita hoy</h2>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-detail">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h4>Dirección</h4>
+          <p>Av. Convento de Actopan 25, Col. Jardines de Santa Mónica, Tlalnepantla, Méx.</p>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div>
+          <h4>Teléfono</h4>
+          <p><a href="tel:5578938856">55 7893 8856</a></p>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-icon">💬</div>
+        <div>
+          <h4>WhatsApp</h4>
+          <p><a href="https://wa.me/525578938856" target="_blank">Escríbenos ahora</a></p>
+        </div>
+      </div>
+
+      <div class="schedule-grid">
+        <h4 style="font-size:15px; font-weight:700; color:var(--text-dark); margin-bottom:14px;">Horario de Atención</h4>
+        <div class="schedule-row">
+          <span class="day">Lunes – Viernes</span>
+          <span class="open">8:00 am – 7:00 pm</span>
+        </div>
+        <div class="schedule-row">
+          <span class="day">Sábado</span>
+          <span class="open">8:00 am – 2:00 pm</span>
+        </div>
+        <div class="schedule-row">
+          <span class="day">Domingo</span>
+          <span class="closed">Cerrado</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-title">Solicitar cita</div>
+      <div class="form-sub">Completa el formulario y te contactamos en menos de 2 horas.</div>
+
+      <div id="form-success" class="form-success">
+        ✅ ¡Gracias! Recibimos tu solicitud. Te contactaremos muy pronto.
+      </div>
+
+      <form id="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Nombre</label>
+            <input type="text" class="form-input" placeholder="Tu nombre" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Teléfono</label>
+            <input type="tel" class="form-input" placeholder="55 0000 0000" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Correo electrónico</label>
+          <input type="email" class="form-input" placeholder="tuemail@ejemplo.com">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Servicio de interés</label>
+          <select class="form-input">
+            <option value="">Selecciona un tratamiento</option>
+            <option>Limpieza dental</option>
+            <option>Blanqueamiento</option>
+            <option>Carillas</option>
+            <option>Curaciones</option>
+            <option>Implantes</option>
+            <option>Ortodoncia</option>
+            <option>Consulta general</option>
+            <option>Urgencia dental</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">¿Cómo podemos ayudarte?</label>
+          <textarea class="form-input" placeholder="Cuéntanos sobre tu caso o consulta..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Enviar solicitud →</button>
+        <p class="form-note">🔒 Tu información es confidencial. Sin spam.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-section">
+  <iframe class="map-embed"
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3761.0!2d-99.2317!3d19.5428!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDMyJzM0LjEiTiA5OcKwMTMnNTQuMSJX!5e0!3m2!1ses!2smx!4v1"
+    allowfullscreen="" loading="lazy">
+  </iframe>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo-text">🦷 <span>Dental</span>Health MX</span>
+      <p>Brindamos atención dental de calidad con calidez humana. Tu sonrisa y tu salud son nuestra prioridad en cada visita.</p>
+      <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="https://wa.me/525578938856" target="_blank" class="btn-primary" style="font-size:14px; padding:10px 20px;">
+          WhatsApp
+        </a>
+        <a href="tel:5578938856" class="btn-outline" style="font-size:14px; padding:9px 20px; color:white; border-color:rgba(255,255,255,0.25);">
+          Llamar
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h5>Servicios</h5>
+      <a href="#servicios">Limpieza Dental</a>
+      <a href="#servicios">Blanqueamiento</a>
+      <a href="#servicios">Carillas</a>
+      <a href="#servicios">Curaciones</a>
+      <a href="#servicios">Implantes</a>
+      <a href="#servicios">Ortodoncia</a>
+    </div>
+
+    <div class="footer-col">
+      <h5>Contacto</h5>
+      <a href="tel:5578938856">55 7893 8856</a>
+      <a href="https://wa.me/525578938856">WhatsApp</a>
+      <a href="#contacto">Agendar cita</a>
+      <a href="#reviews">Reseñas</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 Dental Health MX – Dra. Tania Sandoval</span>
+    <div class="footer-social">
+      <a class="social-link" href="https://wa.me/525578938856" target="_blank" title="WhatsApp">📱</a>
+      <a class="social-link" href="#" title="Facebook">f</a>
+      <a class="social-link" href="#" title="Instagram">ig</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP CHATBOT -->
+<div class="wa-bubble">
+  <div class="wa-tooltip" id="wa-tooltip">
+    <span class="wa-close-tip" onclick="closeWaTip()">×</span>
+    <strong>¡Hola! 👋</strong><br>
+    ¿Tienes una consulta dental? Escríbenos por WhatsApp, respondemos rápido.
+  </div>
+  <a href="https://wa.me/525578938856?text=Hola,%20me%20gustaría%20agendar%20una%20cita%20en%20Dental%20Health%20MX" target="_blank" class="wa-btn" title="Chatear por WhatsApp">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 2C8.268 2 2 8.268 2 16c0 2.49.651 4.824 1.79 6.843L2 30l7.368-1.773A13.926 13.926 0 0016 30c7.732 0 14-6.268 14-14S23.732 2 16 2z" fill="white"/>
+      <path d="M22.5 19.5c-.3-.15-1.8-.9-2.1-1-.3-.1-.5-.15-.7.15-.2.3-.8 1-.95 1.2-.175.2-.35.225-.65.075-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.645-2.06-.175-.3-.019-.46.131-.61.136-.13.3-.34.45-.51.15-.17.2-.29.3-.49.1-.2.05-.375-.025-.525-.075-.15-.7-1.685-.96-2.31-.252-.607-.51-.525-.7-.534l-.594-.01c-.2 0-.525.075-.8.375s-1.05 1.025-1.05 2.5 1.075 2.9 1.225 3.1c.15.2 2.115 3.225 5.125 4.525.716.309 1.275.494 1.71.632.719.229 1.374.197 1.892.119.577-.087 1.8-.736 2.053-1.448.252-.713.252-1.322.176-1.448-.075-.127-.275-.2-.575-.35z" fill="#25D366"/>
+    </svg>
+  </a>
+</div>
+
+<script>
+  // Show WA tooltip after 3 seconds
+  setTimeout(() => {
+    document.getElementById('wa-tooltip').classList.add('visible');
+  }, 3000);
+
+  function closeWaTip() {
+    document.getElementById('wa-tooltip').classList.remove('visible');
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('contact-form').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+
+  // Smooth scrolling
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Nav: transparent on hero, solid after scroll
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  });
+</script>
+</body>
+</html>
